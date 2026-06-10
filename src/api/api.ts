@@ -81,8 +81,11 @@ export const deleteMenuItem = (id: number) => API.delete(`/chef/menu/${id}`);
 export const getCashierOrders = () => API.get<Order[]>('/cashier/orders');
 export const generateReceipt = (orderId: number) =>
   API.post<{ receipt: Receipt; order: Order }>(`/cashier/receipt/${orderId}`);
-export const getReceiptPDFUrl = (orderId: number): string =>
-  `http://localhost:3000/api/cashier/receipt/${orderId}/pdf`;
+export const getReceiptPDFUrl = (orderId: number): string => {
+  const base = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+  const token = localStorage.getItem('token');
+  return `${base}/api/cashier/receipt/${orderId}/pdf?token=${token}`;
+};
 
 // Waiter
 export const getWaiterTables = () => API.get<Table[]>('/waiter/tables');
